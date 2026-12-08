@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1284" height="724" viewBox="0 0 1284 724">
+  <g transform="translate(2, 2)">
+    <path d="M0 6C0 2.69 2.69 0 6 0L1274 0C1277.31 0 1280 2.69 1280 6L1280 714C1280 717.31 1277.31 720 1274 720L6 720C2.69 720 0 717.31 0 714Z" fill="#3DADFF" stroke="#007AD2" stroke-width="4"/>
+    <g transform="translate(16, 348)">
+      <text x="624" y="16" font-family="Inter" font-size="16" font-weight="500" fill="#FFFFFF" text-anchor="middle" letter-spacing="-0.18"></text>
+    </g>
+  </g>
+  <g transform="translate(18, 18)">
+    <path d="M0 6C0 2.69 2.69 0 6 0L986 0C989.31 0 992 2.69 992 6L992 682C992 685.31 989.31 688 986 688L6 688C2.69 688 0 685.31 0 682Z" fill="#1E1E1E" stroke="#242424" stroke-width="4"/>
+    <g transform="translate(16, 332)">
+      <text font-family="Inter" font-size="16" font-weight="500" fill="#FFFFFF" letter-spacing="-0.18" xml:space="preserve"><tspan x="390.36" y="17.82">CAMERA LIVE PREVIEW</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(1026, 18)">
+    <path d="M0 6C0 2.69 2.69 0 6 0L234 0C237.31 0 240 2.69 240 6L240 682C240 685.31 237.31 688 234 688L6 688C2.69 688 0 685.31 0 682Z" fill="#757575" stroke="#424242" stroke-width="4"/>
+    <g transform="translate(16, 320)">
+      <text font-family="Inter" font-size="16" font-weight="500" fill="#FFFFFF" letter-spacing="-0.18" xml:space="preserve"><tspan x="42.29" y="17.82">USER SETTINGS </tspan><tspan x="52.49" y="41.82">FOR CAMERA</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(1042, 626)">
+    <path d="M0 6C0 2.69 2.69 0 6 0L202 0C205.31 0 208 2.69 208 6L208 42C208 45.31 205.31 48 202 48L6 48C2.69 48 0 45.31 0 42Z" fill="#874FFF" stroke="#5427B4" stroke-width="4"/>
+    <g transform="translate(8, 12)">
+      <text font-family="Inter" font-size="16" font-weight="500" fill="#FFFFFF" letter-spacing="-0.18" xml:space="preserve"><tspan x="14.11" y="17.82">START CAPTURE BTN</tspan></text>
+    </g>
+  </g>
+</svg>

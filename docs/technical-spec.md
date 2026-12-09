@@ -3,7 +3,7 @@
 ## Class diagram
 
 <div style="text-align:center">
-    <img src="./ClassDiagram.svg" style="width:75%" alt="Class diagram for the project Ephotobooth">
+    <img src="./assets/ClassDiagram.svg" style="width:75%" alt="Class diagram for the project Ephotobooth">
 </div>
 
 ## Použité technologie

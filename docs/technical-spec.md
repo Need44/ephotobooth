@@ -25,18 +25,18 @@
 
 - id - číslo fotky (pořadí)
 - bitmap - data(bitmapa) fotky
-- previewURL - odkaz(na lokální) pro zobrazení náhledů ve stránce souhrnu
+- previewURL - odkaz(na lokální adresu uložení) pro zobrazení náhledů ve stránce souhrnu
 - width - šířka fotky
 - height - výška fotky
 
 ## Architektura
 
-| Třída                     | Co má na starost?                                                                                                      |
-|---------------------------|------------------------------------------------------------------------------------------------------------------------|
-| App                       | Zapne celou aplikaci a zobrazuje potřebné View podle kontextu                                                          |
-| ViewBooth                 | Stará se o hlavní část aplikace - focení. Zobrazuje live preview, nastavení kamery a spouští focení                    |
-| CameraService             | Má na starost inicializaci kamery včetně zeptání se uživatele o přístup ke kameře                                      |
-| PhotoboothSession         | Reprezentuje proces focení, kdy se stará o pauzy mezi fotkami a spouští funkci pro sejmutí fotky                       |
-| Capturer                  | Sejme fotku a vrátí ji                                                                                                 |
-| ViewSummary               | Stará se finální část aplikace - zpracování a export. Zobrazuje výsledky focení a možnosti pro jejich další zpracování |
-| Exporter                  | Exportuje fotky do různých formátů pro stažení                                                                         |
+| Třída                     | Co má na starost?                                                                                                         |
+|---------------------------|---------------------------------------------------------------------------------------------------------------------------|
+| App                       | Zapne celou aplikaci a zobrazuje potřebné View podle kontextu                                                             |
+| ViewBooth                 | Stará se o hlavní část aplikace - focení. Zobrazuje live preview, nastavení kamery a spouští focení                       |
+| CameraService             | Má na starost inicializaci kamery včetně zeptání se uživatele o přístup ke kameře                                         |
+| PhotoboothSession         | Reprezentuje proces focení, kdy se stará o pauzy mezi fotkami a spouští funkci pro sejmutí fotky                          |
+| Capturer                  | Sejme fotku a vrátí ji                                                                                                    |
+| ViewSummary               | Stará se o finální část aplikace - zpracování a export. Zobrazuje výsledky focení a možnosti pro jejich další zpracování  |
+| Exporter                  | Exportuje fotky do různých formátů pro stažení                                                                            |

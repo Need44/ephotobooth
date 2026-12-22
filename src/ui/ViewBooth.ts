@@ -1,7 +1,7 @@
 import type { Photo } from "../types/types";
 import { CameraService } from "../services/CameraService";
-import { PhotoboothSession } from "../core/Session";
-import { Capturer } from "../core/Capturer";
+import { PhotoboothSession } from "../photobooth/Session";
+import { Capturer } from "../photobooth/Capturer";
 import html from "./html/booth.html?raw";
 
 /**

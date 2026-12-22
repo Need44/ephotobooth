@@ -10,7 +10,7 @@ import html from "./html/booth.html?raw";
  */
 export class ViewBooth {
     private readonly session: PhotoboothSession;
-
+    private root!: HTMLElement;
     private canvas!: HTMLCanvasElement;
     private canvasRenContext!: CanvasRenderingContext2D;
     private startBtn!: HTMLButtonElement;
@@ -33,12 +33,16 @@ export class ViewBooth {
 
     async mountAndStart(parent: HTMLElement): Promise<void> {
         parent.innerHTML = html;
-        const root: HTMLElement = document.getElementById("booth")!;
+        this.root = document.getElementById("booth")!;
 
-        this.overlay = root.querySelector(".overlay")!; 
-        this.canvas = root.querySelector("canvas")!;
+        this.overlay = this.root.querySelector(".overlay")!; 
+        this.canvas = this.root.querySelector("canvas")!;
+        /*
         this.canvas.width = 960;
         this.canvas.height= 960;
+        */
+        this.applyAspectRatio(4 / 3);
+        this.bindControls();
         this.canvasRenContext = this.canvas.getContext("2d")!;
         
         try {
@@ -61,6 +65,21 @@ export class ViewBooth {
         }
         this.requestAnimFrame = requestAnimationFrame(this.frame);
     };
+
+    private bindControls(): void {
+        let ar: HTMLSelectElement = this.root.querySelector("#aspect")!;
+        ar.onchange = (e) => this.applyAspectRatio(parseFloat((e.target as HTMLSelectElement).value))
+    }
+
+    /**
+     * 
+     * @param aspect takes number representing result from dividing aspect ratio 4/3 = 1.333 ...
+     */
+    private applyAspectRatio(aspect: number): void {
+        this.aspect = aspect;
+        this.canvas.width = 960;
+        this.canvas.height = Math.round(960 / aspect);
+    }
 
     private draw(video: HTMLVideoElement): void {
         const { canvasRenContext, canvas } = this;

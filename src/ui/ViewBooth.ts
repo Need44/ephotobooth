@@ -2,6 +2,7 @@ import type { Photo } from "../types/types";
 import { CameraService } from "../services/CameraService";
 import { PhotoboothSession } from "../photobooth/Session";
 import { Capturer } from "../photobooth/Capturer";
+import { Framer } from "../helpers/Framer";
 import html from "./html/booth.html?raw";
 
 /**
@@ -9,6 +10,7 @@ import html from "./html/booth.html?raw";
  * page with camera and settings for the capture process or camera
  */
 export class ViewBooth {
+    private readonly framer = new Framer();
     private readonly session: PhotoboothSession;
     private root!: HTMLElement;
     private canvas!: HTMLCanvasElement;
@@ -37,10 +39,7 @@ export class ViewBooth {
 
         this.overlay = this.root.querySelector(".overlay")!; 
         this.canvas = this.root.querySelector("canvas")!;
-        /*
-        this.canvas.width = 960;
-        this.canvas.height= 960;
-        */
+
         this.applyAspectRatio(4 / 3);
         this.bindControls();
         this.canvasRenContext = this.canvas.getContext("2d")!;
@@ -51,6 +50,7 @@ export class ViewBooth {
             this.overlay.textContent = "Camera unavailable";
             this.overlay.className = "overlay message";
          }
+         this.framer.setSource(this.camera.width, this.camera.height);
          this.requestAnimFrame = requestAnimationFrame(this.frame);
     }
 
@@ -79,11 +79,13 @@ export class ViewBooth {
         this.aspect = aspect;
         this.canvas.width = 960;
         this.canvas.height = Math.round(960 / aspect);
+        this.framer.setAspect(aspect);
     }
 
     private draw(video: HTMLVideoElement): void {
         const { canvasRenContext, canvas } = this;
-
-        canvasRenContext.drawImage(video,0,0)
+        const crop = this.framer.crop;
+        
+        canvasRenContext.drawImage(video, crop.x, crop.y, crop.w, crop.h, 0, 0, canvas.width, canvas.height);
     }
 }

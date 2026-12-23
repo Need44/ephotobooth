@@ -39,6 +39,7 @@ export class ViewBooth {
 
         this.overlay = this.root.querySelector(".overlay")!; 
         this.canvas = this.root.querySelector("canvas")!;
+        this.startBtn = this.root.querySelector("#start")!;
 
         this.applyAspectRatio(4 / 3);
         this.bindControls();
@@ -69,6 +70,12 @@ export class ViewBooth {
     private bindControls(): void {
         let ar: HTMLSelectElement = this.root.querySelector("#aspect")!;
         ar.onchange = (e) => this.applyAspectRatio(parseFloat((e.target as HTMLSelectElement).value))
+
+        this.startBtn.onclick = () => (this.run())
+    }
+
+    private run(): void {
+        console.log("Starting photo sequence...");
     }
 
     /**

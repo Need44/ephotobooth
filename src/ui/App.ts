@@ -1,6 +1,7 @@
 import { CameraService } from "../services/CameraService";
 import { ViewBooth } from "./ViewBooth";
 import { Photo } from "../types/types"
+import { ViewSummary } from "./ViewSummary";
 
 /**
  * App class represents the whole app and its contents, responsible for starting the other processes
@@ -23,6 +24,6 @@ export class App {
     }
 
     private showSummary(photos: Photo[]): void {
-
+        new ViewSummary(photos, () => void this.showBooth()).mountAndStart(this.root);
     }
 }

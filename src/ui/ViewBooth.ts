@@ -75,7 +75,6 @@ export class ViewBooth {
             this.photos.push(photo);
             const img = new Image();
             img.src = photo.previewUrl;
-            console.log(img);
             //this.strip.append(img);
         });
 
@@ -85,7 +84,16 @@ export class ViewBooth {
     private async run(): Promise<void> {
         console.log("Starting photo sequence...");
         this.photos = [];
-        await this.session.start(1,1,1);
+
+        let interval: number = parseInt((<HTMLInputElement>this.root.querySelector("#interval")!).value);
+        let shots: number = parseInt((<HTMLInputElement>this.root.querySelector("#photoscount")!).value);
+        let countdown: number = parseInt((<HTMLInputElement>this.root.querySelector("#countdown")!).value);
+
+        interval = Math.max(1, interval);
+        shots = Math.max(1, shots);
+        countdown = Math.max(0, countdown);
+
+        await this.session.start(interval, shots, countdown);
         if (this.photos.length) {
             this.onDone(this.photos);
         }

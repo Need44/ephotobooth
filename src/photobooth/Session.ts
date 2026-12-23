@@ -1,6 +1,9 @@
 import { TypedEmitter } from "../helpers/TypedEmitter";
 import type { Photo } from "../types/types";
 import type { SessionEvents } from "../types/types";
+
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
 /**
  * Represents the process behind capturing the photos. When user starts
  * the countdown for taking the photos function start() is called
@@ -25,10 +28,12 @@ export class PhotoboothSession {
 
         const photos: Photo[] = [];
         try {
-            const photo = await this.capture();
-            photos.push(photo);
-            this.events.emit("shot", { photo, index: 1, total: shots })
-            // Code taking care of capturing photos
+            for (let i = 0; (i < shots && !this.aborted); i++) {
+                const photo = await this.capture();
+                photos.push(photo);
+                this.events.emit("shot", { photo, index: i + 1, total: shots })
+                await sleep(500);
+            }
 
         } finally {
             this.running = false;

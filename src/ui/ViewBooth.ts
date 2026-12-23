@@ -71,11 +71,24 @@ export class ViewBooth {
         let ar: HTMLSelectElement = this.root.querySelector("#aspect")!;
         ar.onchange = (e) => this.applyAspectRatio(parseFloat((e.target as HTMLSelectElement).value))
 
+        this.session.events.on("shot", ({ photo, index, total }) => {
+            this.photos.push(photo);
+            const img = new Image();
+            img.src = photo.previewUrl;
+            console.log(img);
+            //this.strip.append(img);
+        });
+
         this.startBtn.onclick = () => (this.run())
     }
 
-    private run(): void {
+    private async run(): Promise<void> {
         console.log("Starting photo sequence...");
+        this.photos = [];
+        await this.session.start(1,1,1);
+        if (this.photos.length) {
+            this.onDone(this.photos);
+        }
     }
 
     /**

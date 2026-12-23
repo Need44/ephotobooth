@@ -18,6 +18,10 @@ export class PhotoboothSession {
         private readonly capture: () => Promise<Photo>
     ) {}
 
+    stop(): void {
+        this.aborted = true;
+    }
+
     /**
      * Starts the whole photo taking process 
      * @returns Array of photos Photo[]
@@ -27,17 +31,29 @@ export class PhotoboothSession {
         this.aborted = false;
 
         const photos: Photo[] = [];
+        await this.wait(countdownSec);
         try {
             for (let i = 0; (i < shots && !this.aborted); i++) {
                 const photo = await this.capture();
                 photos.push(photo);
                 this.events.emit("shot", { photo, index: i + 1, total: shots })
-                await sleep(500);
+                await this.wait(intervalSec);
             }
 
         } finally {
             this.running = false;
         }
         return photos;
+    }
+
+    private async wait(seconds: number): Promise<void> {
+        const end = performance.now() + seconds * 1000;
+        while(!this.aborted) {
+            const left = end - performance.now();
+            if (left <= 0) {
+                break;
+            }
+            await sleep(100);
+        }
     }
 }

@@ -25,7 +25,7 @@ export class ViewSummary {
 
             const btn = document.createElement("button");
             btn.textContent = "Download";
-            btn.type = "button"
+            btn.type = "button";
 
             fig.append(img);
             fig.append(btn);
@@ -34,6 +34,12 @@ export class ViewSummary {
                 console.log("photo click");
             };
             photoGrid.append(fig);
+        }
+
+        const retakeBtn = <HTMLButtonElement>root.querySelector("#retake")!;
+        retakeBtn.onclick = () => {
+            this.photos.forEach((photo) => URL.revokeObjectURL(photo.previewUrl));
+            this.onRetake();
         }
     }
 

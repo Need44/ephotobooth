@@ -16,6 +16,7 @@ export class ViewBooth {
     private canvas!: HTMLCanvasElement;
     private canvasRenContext!: CanvasRenderingContext2D;
     private startBtn!: HTMLButtonElement;
+    private strip!: HTMLElement;
     private overlay!: HTMLElement;
 
     private aspect = 4 / 3;
@@ -40,6 +41,8 @@ export class ViewBooth {
         this.overlay = this.root.querySelector(".overlay")!; 
         this.canvas = this.root.querySelector("canvas")!;
         this.startBtn = this.root.querySelector("#start")!;
+        this.strip = this.root.querySelector(".strip")!;
+
 
         this.applyAspectRatio(4 / 3);
         this.bindControls();
@@ -75,13 +78,25 @@ export class ViewBooth {
             this.photos.push(photo);
             const img = new Image();
             img.src = photo.previewUrl;
-            //this.strip.append(img);
+            this.strip.append(img);
         });
 
         this.startBtn.onclick = () => (this.run())
     }
 
+    /** Disables the input elements when photo sequence starts
+     * 
+     * @param running - true if photo sequence has started | false otherwise
+     */
+    private toggleControls(running: boolean): void {
+        this.startBtn.textContent = running ? "Stop" : "Start photobooth"
+        this.root.querySelectorAll<HTMLElement>("select, input[type=number]").forEach((el) => {
+            (el as HTMLInputElement).disabled = running;            
+        })
+    }
+
     private async run(): Promise<void> {
+        this.toggleControls(true);
         console.log("Starting photo sequence...");
         this.photos = [];
 
@@ -97,6 +112,7 @@ export class ViewBooth {
         if (this.photos.length) {
             this.onDone(this.photos);
         }
+        this.toggleControls(false);
     }
 
     /**

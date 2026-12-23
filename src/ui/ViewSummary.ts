@@ -13,6 +13,28 @@ export class ViewSummary {
 
     mountAndStart(parent: HTMLElement): void {
         parent.innerHTML = html;
+        const root = document.getElementById("summary")!;
+        const photoGrid = root.querySelector(".grid")!;
+
+        for (const p of this.photos) {
+            const fig = document.createElement("figure");
+
+            const img = new Image();
+            img.src = p.previewUrl;
+            img.alt = `Photo ${p.id}`;
+
+            const btn = document.createElement("button");
+            btn.textContent = "Download";
+            btn.type = "button"
+
+            fig.append(img);
+            fig.append(btn);
+
+            btn.onclick = async () => {
+                console.log("photo click");
+            };
+            photoGrid.append(fig);
+        }
     }
 
 }

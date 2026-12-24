@@ -1,5 +1,143 @@
-:root {
-    color-scheme: dark;
+/* TAILWIND CSS */
+@import "tailwindcss";
+
+/* Booth puts settings beside the preview on landscape screens, below it otherwise */
+@custom-variant side (@media (orientation: landscape) and (min-width: 35rem));
+/* Sideways phones: little height, so compact the settings */
+@custom-variant short (@media (orientation: landscape) and (min-width: 35rem) and (max-height: 32rem));
+
+/* Palette */
+@theme {
+  --color-sand: #d8d1c8;
+  --color-espresso: #2f1918;
+  --color-wine: #843331;
+  --color-taupe: #8a785c;
+  --color-flash: #ffec47;
 }
 
-/* THERE WILL BE TAILWIND CSS LATER */
+/* Semantic colors: light */
+:root {
+  color-scheme: light;
+  --bg: var(--color-sand);
+  --surface: #ebe7e2;
+  --field: #f8f6f4;
+  --text: var(--color-espresso);
+  --muted: #5e503d;            /* darker taupe, readable as small text */
+  --border: var(--color-taupe);
+  --primary: var(--color-wine);
+  --on-primary: #fff8ee;
+  --ring: var(--color-wine);
+  --stage: var(--color-espresso);
+}
+
+/* Dark: follows the OS, or force with <html data-theme="dark|light"> */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1a0e0d;
+    --surface: var(--color-espresso);
+    --field: #3f2624;
+    --text: var(--color-sand);
+    --muted: #b5a488;
+    --border: #6b5a47;
+    --primary: var(--color-flash);
+    --on-primary: var(--color-espresso);
+    --ring: var(--color-flash);
+    --stage: #0d0706;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a0e0d;
+  --surface: var(--color-espresso);
+  --field: #3f2624;
+  --text: var(--color-sand);
+  --muted: #b5a488;
+  --border: #6b5a47;
+  --primary: var(--color-flash);
+  --on-primary: var(--color-espresso);
+  --ring: var(--color-flash);
+  --stage: #0d0706;
+}
+
+/* Lets you write bg-surface, text-muted, border-border, etc. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-field: var(--field);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-ring: var(--ring);
+  --color-stage: var(--stage);
+}
+
+@layer base {
+  /* Scale the whole UI up on large displays (kiosk, TV) */
+  html { @apply min-[120rem]:text-[20px] min-[220rem]:text-[28px]; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply flex min-h-dvh flex-col bg-bg text-text antialiased;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  body > header { @apply flex items-center justify-between gap-3 px-3 py-2 sm:px-4; }
+  body > header h1 { @apply min-w-0 truncate text-lg; }
+  #app { @apply flex min-h-0 flex-1 flex-col; }
+  h1 { @apply text-2xl font-bold; }
+  h2 { @apply text-base text-muted; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-ring; }
+}
+
+@layer components {
+  /* Shared controls: at least 44px tall for fingers */
+  label { @apply flex min-w-0 flex-col gap-1 text-sm font-medium; }
+  select,
+  input { @apply min-h-11 w-full min-w-0 rounded-md border-2 border-border bg-field px-3 py-2 text-base text-text; }
+  button { @apply min-h-11 cursor-pointer touch-manipulation rounded-md border-2 border-border bg-field px-4 py-2 font-semibold text-text transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50; }
+  button:enabled { @apply hover:brightness-95; }
+  #start,
+  #export { @apply border-primary bg-primary text-on-primary; }
+  #theme-toggle { @apply shrink-0 text-sm; }
+
+  /* Booth page */
+  body:has(#booth) { @apply side:h-dvh; }
+  #booth { @apply grid flex-1 grid-cols-1 content-start gap-3 p-2 sm:p-4 side:min-h-0 side:grid-cols-[minmax(0,1fr)_clamp(13rem,26vw,20rem)] side:grid-rows-[minmax(0,1fr)] side:content-stretch; }
+  #booth > div:first-child { @apply relative h-[48dvh] min-w-0 overflow-hidden rounded-lg border-4 border-espresso bg-stage @container side:h-auto side:min-h-0; }
+  #booth canvas { @apply absolute inset-0 size-full object-contain; }
+  #booth .overlay { @apply pointer-events-none absolute inset-0 flex items-center justify-center text-[30cqmin] font-black text-flash tabular-nums [text-shadow:0_4px_24px_rgb(0_0_0/0.7)]; }
+  #booth aside { @apply grid min-w-0 grid-cols-2 content-start items-end gap-3 rounded-lg border-4 border-border bg-surface p-3 side:flex side:min-h-0 side:flex-col side:items-stretch side:overflow-y-auto; }
+  #booth aside h1 { @apply col-span-2; }
+  #booth aside > * { @apply side:shrink-0; }
+  #start { @apply order-1 col-span-2 side:sticky side:bottom-0 side:order-2; }
+  #booth .strip { @apply order-2 col-span-2 flex gap-2 overflow-x-auto empty:hidden side:order-1 side:grid side:grid-cols-3 side:content-start side:overflow-visible; }
+  #booth .strip > * { @apply h-16 shrink-0 rounded-sm border-2 border-border object-cover side:h-auto side:w-full; }
+  #booth aside p { @apply order-3 col-span-2 text-center text-xs text-muted side:mt-auto; }
+
+  body:has(#booth) > header { @apply short:py-1; }
+  #booth { @apply short:grid-cols-[minmax(0,1fr)_minmax(17rem,42%)] short:gap-2 short:p-2; }
+  #booth aside { @apply short:grid short:grid-cols-2 short:content-start short:items-end short:gap-2 short:p-2; }
+  #booth aside h1 { @apply short:sr-only; }
+  #booth .strip { @apply short:flex short:overflow-x-auto; }
+  #booth .strip > * { @apply short:h-12 short:w-auto; }
+  #start { @apply short:static; }
+
+  /* Summary page */
+  #summary { @apply mx-auto flex w-full max-w-3xl flex-col gap-4 px-3 py-4 sm:px-4 sm:py-6 2xl:max-w-5xl; }
+  #summary > h1,
+  #summary > h2 { @apply text-center; }
+
+  /* Arrows sit under the photos on small screens, beside them on wide ones */
+  .gallery { @apply grid grid-cols-2 items-center gap-3 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:-mx-[5.75rem]; }
+  .gallery .grid { @apply order-first col-span-2 lg:order-none lg:col-span-1; }
+  .gallery .nav { @apply h-12 w-full p-0 text-2xl lg:size-20; }
+
+  #summary .grid { @apply grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4 lg:gap-7; }
+  #summary .grid > * { @apply aspect-[7/4] w-full min-w-0 rounded-lg border-4 border-espresso bg-stage object-contain; }
+
+  .export { @apply grid gap-3 rounded-lg border-4 border-border bg-surface p-3 sm:grid-cols-[minmax(0,1fr)_6rem] sm:p-4; }
+  .export label { @apply sm:col-start-1; }
+  .export .actions { @apply contents; }
+  #export { @apply sm:col-start-2 sm:row-start-1 sm:row-span-3 sm:text-2xl sm:uppercase sm:tracking-widest sm:[writing-mode:vertical-rl] sm:[text-orientation:upright]; }
+  #retake { @apply sm:col-start-1; }
+}

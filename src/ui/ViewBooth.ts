@@ -34,6 +34,10 @@ export class ViewBooth {
     this.session = new PhotoboothSession(() => capturer.capture());
     }
 
+    /**
+     * 
+     * @param parent 
+     */
     async mountAndStart(parent: HTMLElement): Promise<void> {
         parent.innerHTML = html;
         this.root = document.getElementById("booth")!;
@@ -126,6 +130,10 @@ export class ViewBooth {
         this.framer.setAspect(aspect);
     }
 
+    /**
+     * 
+     * @param video 
+     */
     private draw(video: HTMLVideoElement): void {
         const { canvasRenContext, canvas } = this;
         const crop = this.framer.crop;
